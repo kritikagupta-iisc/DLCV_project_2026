@@ -43,7 +43,7 @@ The project follows a three-stage pipeline applied separately to the vision and 
 
 3. **Inference-time intervention**  
    - Attach lightweight PyTorch hooks to the chosen encoder layer(s).
-   - For each forward pass, add the scaled steering vector 
+   - For each forward pass, add the scaled steering vector
      \(h' = h + alpha v\) before the layer processes the activations.
    - Keep the base BLIP weights frozen; only activations are modified at inference time.
 
@@ -52,9 +52,8 @@ Joint steering applies both the vision and text hooks simultaneously so that a s
 ## Dataset and Task
 
 - **Dataset:** COCO-QA color questions (subset of COCO-QA filtered to color-type questions).
-- **Task:** Visual question answering – predict the correct color answer given an image and a color question 
+- **Task:** Visual question answering – predict the correct color answer given an image and a color question
 - **Metric:** Exact-match accuracy on the color answers, after cleaning and normalizing predicted and gold strings.
-
 
 ## Dependencies
 
